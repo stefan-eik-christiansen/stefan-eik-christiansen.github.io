@@ -6,6 +6,7 @@ import Package from './Package.vue';
 const { lang, page } = useData();
 const de = computed(() => lang.value.startsWith('de'));
 const profile = 'https://uxcart.de/stefan-eik-christiansen/';
+const newTab = { target: '_blank', rel: 'noopener', 'aria-describedby': 'new-tab-hint' };
 const github = 'https://github.com/stefan-eik-christiansen';
 const projects = [
     {
@@ -42,6 +43,7 @@ const projects = [
 </script>
 <template>
     <div id="ux-shop">
+        <span id="new-tab-hint" hidden>{{ de ? 'Öffnet in einem neuen Tab' : 'Opens in a new tab' }}</span>
         <header>
             <div class="brand">
                 <svg
@@ -60,7 +62,7 @@ const projects = [
                 <a :href="de ? '/en/' : '/de/'" :hreflang="de ? 'en' : 'de'" :aria-label="de ? 'English' : 'Deutsch'">{{
                     de ? 'EN' : 'DE'
                 }}</a
-                ><a :href="github">GitHub ↗</a>
+                ><a v-bind="newTab" :href="github">GitHub ↗</a>
             </nav>
         </header>
         <main v-if="page.isNotFound">
@@ -83,19 +85,20 @@ const projects = [
                     <div class="bars"></div>
                 </div>
             </div>
-            <div class="shelf vp-raw">
+            <div class="shelf">
                 <article v-for="project in projects" :key="project.serial">
-                    <a class="photo" :href="project.href" :aria-label="project.name"
+                    <a v-bind="newTab" class="photo" :href="project.href" :aria-label="project.name"
                         ><Package :name="project.name" :serial="project.serial" :color="project.color"
                     /></a>
                     <small>{{ project[de ? 'de' : 'en'][0] }}</small>
                     <h2>
-                        <a :href="project.href">{{ project.name }}</a>
+                        <a v-bind="newTab" :href="project.href">{{ project.name }}</a>
                     </h2>
                     <p>{{ project[de ? 'de' : 'en'][1] }}</p>
                     <div class="row">
                         <span>{{ de ? '0,00 €' : '€0.00' }}</span
                         ><a
+                            v-bind="newTab"
                             class="project"
                             :href="project.href"
                             :aria-label="(de ? 'Zum Projekt ' : 'Check out ') + project.name"
@@ -134,8 +137,8 @@ const projects = [
                     </template>
                     <nav :aria-label="de ? 'Kontakt' : 'Contact'">
                         <a href="mailto:order@uxcart.de">{{ de ? 'Lass uns sprechen' : 'Let’s talk' }} ↗</a>
-                        <a href="https://www.linkedin.com/in/stefan-eik-christiansen/">LinkedIn ↗</a>
-                        <a :href="github">GitHub ↗</a>
+                        <a v-bind="newTab" href="https://www.linkedin.com/in/stefan-eik-christiansen/">LinkedIn ↗</a>
+                        <a v-bind="newTab" :href="github">GitHub ↗</a>
                     </nav>
                 </div>
             </section>
@@ -143,9 +146,9 @@ const projects = [
         <footer>
             <span>
                 {{ de ? 'Von' : 'By' }}
-                <a :href="de ? profile : profile + 'en/'">Stefan Eik Christiansen</a>
+                <a v-bind="newTab" :href="de ? profile : profile + 'en/'">Stefan Eik Christiansen ↗</a>
             </span>
-            <a :href="github + '?tab=repositories'">{{ de ? 'Alle Projekte' : 'All projects' }} ↗</a>
+            <a v-bind="newTab" :href="github + '?tab=repositories'">{{ de ? 'Alle Projekte' : 'All projects' }} ↗</a>
         </footer>
     </div>
 </template>

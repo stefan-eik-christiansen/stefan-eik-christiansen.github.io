@@ -20,11 +20,24 @@ for (const locale of ['de', 'en']) {
         assert.match(html, />\s*SEC-001\s*<\/text>/);
         const profile = 'https://uxcart.de/stefan-eik-christiansen/' + (de ? '' : 'en/');
         const footer = html.split('<footer>')[1].split('</footer>')[0];
-        assert.ok(footer.includes('<a href="' + profile + '">Stefan Eik Christiansen</a>'));
+        assert.ok(footer.includes('href="' + profile + '">Stefan Eik Christiansen ↗</a>'));
         const contact = html.split('<nav aria-label="' + (de ? 'Kontakt' : 'Contact') + '">')[1].split('</nav>')[0];
         assert.ok(contact.includes('href="mailto:order@uxcart.de">' + (de ? 'Lass uns sprechen' : 'Let’s talk')));
         assert.ok(contact.includes('href="https://www.linkedin.com/in/stefan-eik-christiansen/"'));
         assert.ok(contact.includes('href="https://github.com/stefan-eik-christiansen"'));
+        const hint = de ? 'Öffnet in einem neuen Tab' : 'Opens in a new tab';
+        assert.ok(html.includes('id="new-tab-hint" hidden>' + hint + '</span>'));
+        const anchors = html.match(/<a [^>]+>/g);
+        assert.equal(anchors.length, 16);
+        for (const anchor of anchors) {
+            if (anchor.includes('href="https://')) {
+                assert.match(anchor, /target="_blank"/);
+                assert.match(anchor, /rel="noopener"/);
+                assert.match(anchor, /aria-describedby="new-tab-hint"/);
+            } else {
+                assert.doesNotMatch(anchor, /target=|new-tab-hint/);
+            }
+        }
         const cards = html.split('<article>').slice(1).map(part => part.split('</article>')[0]);
         assert.equal(cards.length, 3);
         const destinations = [
