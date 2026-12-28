@@ -41,7 +41,7 @@ for (const locale of ['de', 'en']) {
         const cards = html.split('<article>').slice(1).map(part => part.split('</article>')[0]);
         assert.equal(cards.length, 3);
         const destinations = [
-            'https://checkout.uxcart.de/ShopwarePluginManualSpecification/',
+            'https://checkout.uxcart.de/ShopwarePluginManualSpecification/' + (de ? 'de/' : ''),
             'https://github.com/stefan-eik-christiansen/SecIp2Location',
             'https://github.com/stefan-eik-christiansen/SecCoCreateElement',
         ];

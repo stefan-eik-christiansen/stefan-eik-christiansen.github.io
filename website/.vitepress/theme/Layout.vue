@@ -8,12 +8,12 @@ const de = computed(() => lang.value.startsWith('de'));
 const profile = 'https://uxcart.de/stefan-eik-christiansen/';
 const newTab = { target: '_blank', rel: 'noopener', 'aria-describedby': 'new-tab-hint' };
 const github = 'https://github.com/stefan-eik-christiansen';
-const projects = [
+const projects = computed(() => [
     {
         name: 'Manual Spec',
         serial: 'SEC-002',
         color: '#ac9afd',
-        href: 'https://checkout.uxcart.de/ShopwarePluginManualSpecification/',
+        href: 'https://checkout.uxcart.de/ShopwarePluginManualSpecification/' + (de.value ? 'de/' : ''),
         de: [
             'Standardentwurf',
             'So lieferst du mit jeder Version deiner Shopware-Erweiterung das passende Handbuch aus.',
@@ -39,7 +39,7 @@ const projects = [
         ],
         en: ['Shopware plugin', 'Build Shopware Shopping Experiences with your AI agent using HTML, Twig and CSS.'],
     },
-];
+]);
 </script>
 <template>
     <div id="ux-shop">
