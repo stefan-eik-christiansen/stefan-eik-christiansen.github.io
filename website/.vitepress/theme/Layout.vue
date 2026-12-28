@@ -12,7 +12,7 @@ const projects = [
         name: 'Manual Spec',
         serial: 'SEC-002',
         color: '#ac9afd',
-        repo: 'ShopwarePluginManualSpecification',
+        href: 'https://checkout.uxcart.de/ShopwarePluginManualSpecification/',
         de: [
             'Standardentwurf',
             'So lieferst du mit jeder Version deiner Shopware-Erweiterung das passende Handbuch aus.',
@@ -23,7 +23,7 @@ const projects = [
         name: 'IP2Location',
         serial: 'SEC-003',
         color: '#ff8a53',
-        repo: 'SecIp2Location',
+        href: github + '/SecIp2Location',
         de: ['Shopware-Plugin', 'Zeige Besuchern deines Shops passende Standorte in ihrer Nähe.'],
         en: ['Shopware plugin', 'Show visitors nearby locations on your Shopware pages.'],
     },
@@ -31,7 +31,7 @@ const projects = [
         name: 'Co-Create',
         serial: 'SEC-004',
         color: '#aedce9',
-        repo: 'SecCoCreateElement',
+        href: github + '/SecCoCreateElement',
         de: [
             'Shopware-Plugin',
             'Gestalte Shopware-Erlebniswelten gemeinsam mit deinem KI-Agenten in HTML, Twig und CSS.',
@@ -83,21 +83,21 @@ const projects = [
                     <div class="bars"></div>
                 </div>
             </div>
-            <div class="shelf">
-                <article v-for="project in projects" :key="project.repo">
-                    <a class="photo" :href="github + '/' + project.repo" :aria-label="project.name + ' – GitHub'"
+            <div class="shelf vp-raw">
+                <article v-for="project in projects" :key="project.serial">
+                    <a class="photo" :href="project.href" :aria-label="project.name"
                         ><Package :name="project.name" :serial="project.serial" :color="project.color"
                     /></a>
                     <small>{{ project[de ? 'de' : 'en'][0] }}</small>
                     <h2>
-                        <a :href="github + '/' + project.repo">{{ project.name }}</a>
+                        <a :href="project.href">{{ project.name }}</a>
                     </h2>
                     <p>{{ project[de ? 'de' : 'en'][1] }}</p>
                     <div class="row">
                         <span>{{ de ? '0,00 €' : '€0.00' }}</span
                         ><a
                             class="project"
-                            :href="github + '/' + project.repo"
+                            :href="project.href"
                             :aria-label="(de ? 'Zum Projekt ' : 'Check out ') + project.name"
                             >{{ de ? 'Zum Projekt' : 'Check out' }} ↗</a
                         >

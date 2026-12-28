@@ -27,9 +27,15 @@ for (const locale of ['de', 'en']) {
         assert.ok(contact.includes('href="https://github.com/stefan-eik-christiansen"'));
         const cards = html.split('<article>').slice(1).map(part => part.split('</article>')[0]);
         assert.equal(cards.length, 3);
-        ['ShopwarePluginManualSpecification', 'SecIp2Location', 'SecCoCreateElement'].forEach((repo, i) => {
+        const destinations = [
+            'https://checkout.uxcart.de/ShopwarePluginManualSpecification/',
+            'https://github.com/stefan-eik-christiansen/SecIp2Location',
+            'https://github.com/stefan-eik-christiansen/SecCoCreateElement',
+        ];
+        destinations.forEach((href, i) => {
             assert.ok(cards[i].includes('>SEC-00' + (i + 2) + '</text>'));
-            assert.equal(cards[i].split('href="https://github.com/stefan-eik-christiansen/' + repo + '"').length, 4);
+            const links = [...cards[i].matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+            assert.deepEqual(links, [href, href, href]);
         });
     });
 }
