@@ -34,11 +34,6 @@ p {
         gap: 12px;
     }
 }
-@media (prefers-reduced-motion: reduce) {
-    #ux-shop .photo svg {
-        transition: none;
-    }
-}
 
 #ux-shop {
     --paper: light-dark(#faf9f4, #191a18);
@@ -175,10 +170,14 @@ p {
 #ux-shop .photo svg {
     width: 93%;
     height: auto;
-    transition: transform 0.25s;
 }
-#ux-shop .photo:hover svg {
-    transform: translateY(-3%) rotate(-3deg);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #ux-shop :is(.photo, .profile figure) svg {
+        transition: transform 0.25s;
+    }
+    #ux-shop :is(.photo, .profile figure):hover svg {
+        transform: translateY(-3%) rotate(-3deg);
+    }
 }
 #ux-shop small {
     font:
