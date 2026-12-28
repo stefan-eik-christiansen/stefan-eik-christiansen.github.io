@@ -132,7 +132,9 @@ const projects = [
                         <p>I’m open to a permanent role, consulting work or a project we can build together.</p>
                     </template>
                     <nav :aria-label="de ? 'Kontakt' : 'Contact'">
-                        <a :href="github">{{ de ? 'Lass uns sprechen' : 'Let’s talk' }} ↗</a>
+                        <a href="mailto:order@uxcart.de">{{ de ? 'Lass uns sprechen' : 'Let’s talk' }} ↗</a>
+                        <a href="https://www.linkedin.com/in/stefan-eik-christiansen/">LinkedIn ↗</a>
+                        <a :href="github">GitHub ↗</a>
                     </nav>
                 </div>
             </section>

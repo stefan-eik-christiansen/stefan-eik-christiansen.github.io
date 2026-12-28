@@ -18,6 +18,10 @@ for (const locale of ['de', 'en']) {
         assert.ok(html.includes(de ? 'Der Kopf dahinter.' : 'The mind behind it.'));
         assert.ok(html.includes(de ? '1 von 1' : '1 of 1'));
         assert.match(html, />\s*SEC-001\s*<\/text>/);
+        const contact = html.split('<nav aria-label="' + (de ? 'Kontakt' : 'Contact') + '">')[1].split('</nav>')[0];
+        assert.ok(contact.includes('href="mailto:order@uxcart.de">' + (de ? 'Lass uns sprechen' : 'Let’s talk')));
+        assert.ok(contact.includes('href="https://www.linkedin.com/in/stefan-eik-christiansen/"'));
+        assert.ok(contact.includes('href="https://github.com/stefan-eik-christiansen"'));
         const cards = html.split('<article>').slice(1).map(part => part.split('</article>')[0]);
         assert.equal(cards.length, 3);
         ['ShopwarePluginManualSpecification', 'SecIp2Location', 'SecCoCreateElement'].forEach((repo, i) => {
