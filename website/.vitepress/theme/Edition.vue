@@ -26,8 +26,12 @@ defineProps({ de: Boolean });
                 <stop offset=".65" stop-color="#373835" />
                 <stop offset="1" stop-color="#2b2c29" />
             </linearGradient>
-            <filter id="secblur" x="-35%" y="-100%" width="180%" height="300%">
-                <feGaussianBlur stdDeviation="10" />
+            <path id="secfootprint" d="M67 329L257 355L329 322L139 296Z" />
+            <filter id="secblur" filterUnits="userSpaceOnUse" x="20" y="250" width="350" height="150">
+                <feGaussianBlur stdDeviation="9" />
+            </filter>
+            <filter id="seccontact" filterUnits="userSpaceOnUse" x="50" y="280" width="295" height="90">
+                <feGaussianBlur stdDeviation="2" />
             </filter>
             <pattern id="seccode" width="13" height="22" patternUnits="userSpaceOnUse">
                 <path fill="#191a16" d="M0 0h1v22H0zm3 0h3v22H3zm5 0h2v22H8zm4 0h1v22h-1z" />
@@ -46,7 +50,10 @@ defineProps({ de: Boolean });
                 SEC
             </text>
         </defs>
-        <path d="M48 320L247 369 365 314 160 299Z" fill="#060605" opacity=".42" filter="url(#secblur)" />
+        <g fill="#060605">
+            <use href="#secfootprint" opacity=".42" filter="url(#secblur)" />
+            <use href="#secfootprint" opacity=".65" filter="url(#seccontact)" />
+        </g>
         <path fill="url(#sectop)" d="M67 71L139 44L329 67L257 96Z" />
         <path fill="url(#secside)" d="M257 96L329 67V322L257 355Z" />
         <path fill="url(#secfront)" d="M67 71L257 96V355L67 329Z" />
