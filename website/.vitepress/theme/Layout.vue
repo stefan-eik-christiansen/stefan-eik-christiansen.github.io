@@ -5,6 +5,7 @@ import Edition from './Edition.vue';
 import Package from './Package.vue';
 const { lang, page } = useData();
 const de = computed(() => lang.value.startsWith('de'));
+const profile = 'https://uxcart.de/stefan-eik-christiansen/';
 const github = 'https://github.com/stefan-eik-christiansen';
 const projects = [
     {
@@ -140,8 +141,11 @@ const projects = [
             </section>
         </main>
         <footer>
-            <span>{{ de ? 'Von' : 'By' }} Stefan Eik Christiansen</span
-            ><a :href="github + '?tab=repositories'">{{ de ? 'Alle Projekte' : 'All projects' }} ↗</a>
+            <span>
+                {{ de ? 'Von' : 'By' }}
+                <a :href="de ? profile : profile + 'en/'">Stefan Eik Christiansen</a>
+            </span>
+            <a :href="github + '?tab=repositories'">{{ de ? 'Alle Projekte' : 'All projects' }} ↗</a>
         </footer>
     </div>
 </template>

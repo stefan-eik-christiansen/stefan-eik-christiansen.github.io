@@ -18,6 +18,9 @@ for (const locale of ['de', 'en']) {
         assert.ok(html.includes(de ? 'Der Kopf dahinter.' : 'The mind behind it.'));
         assert.ok(html.includes(de ? '1 von 1' : '1 of 1'));
         assert.match(html, />\s*SEC-001\s*<\/text>/);
+        const profile = 'https://uxcart.de/stefan-eik-christiansen/' + (de ? '' : 'en/');
+        const footer = html.split('<footer>')[1].split('</footer>')[0];
+        assert.ok(footer.includes('<a href="' + profile + '">Stefan Eik Christiansen</a>'));
         const contact = html.split('<nav aria-label="' + (de ? 'Kontakt' : 'Contact') + '">')[1].split('</nav>')[0];
         assert.ok(contact.includes('href="mailto:order@uxcart.de">' + (de ? 'Lass uns sprechen' : 'Let’s talk')));
         assert.ok(contact.includes('href="https://www.linkedin.com/in/stefan-eik-christiansen/"'));
