@@ -1,0 +1,28 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = file => readFileSync(new URL('../website/.vitepress/dist/' + file, import.meta.url), 'utf8');
+
+test('default route opens English', () => {
+    assert.match(read('index.html'), /content="0;url=\/en\/"/);
+});
+
+for (const locale of ['de', 'en']) {
+    test(locale + ' portfolio and project links', () => {
+        const html = read(locale + '/index.html');
+        const de = locale === 'de';
+        assert.ok(html.includes('lang="' + (de ? 'de-DE' : 'en-GB') + '"'));
+        assert.ok(html.includes('href="/' + (de ? 'en' : 'de') + '/"'));
+        assert.ok(html.includes('https://checkout.uxcart.de/' + locale + '/'));
+        assert.ok(html.includes(de ? 'Der Kopf dahinter.' : 'The mind behind it.'));
+        assert.ok(html.includes(de ? '1 von 1' : '1 of 1'));
+        assert.match(html, />\s*SEC-001\s*<\/text>/);
+        const cards = html.split('<article>').slice(1).map(part => part.split('</article>')[0]);
+        assert.equal(cards.length, 3);
+        ['ShopwarePluginManualSpecification', 'SecIp2Location', 'SecCoCreateElement'].forEach((repo, i) => {
+            assert.ok(cards[i].includes('>SEC-00' + (i + 2) + '</text>'));
+            assert.equal(cards[i].split('href="https://github.com/stefan-eik-christiansen/' + repo + '"').length, 4);
+        });
+    });
+}

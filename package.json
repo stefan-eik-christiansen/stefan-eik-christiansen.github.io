@@ -1,0 +1,16 @@
+{
+    "name": "checkout-uxcart",
+    "private": true,
+    "scripts": {
+        "test": "node --test tests/pages.test.mjs",
+        "docs:dev": "vitepress dev website --host 127.0.0.1",
+        "docs:build": "vitepress build website",
+        "docs:preview": "vitepress preview website --host 127.0.0.1"
+    },
+    "devDependencies": {
+        "@fontsource-variable/geist-mono": "5.3.1",
+        "@fontsource-variable/instrument-sans": "5.3.1",
+        "vitepress": "2.0.0-alpha.21",
+        "vue": "3.5.48"
+    }
+}

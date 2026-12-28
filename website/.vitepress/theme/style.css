@@ -1,0 +1,326 @@
+html {
+    color-scheme: light dark;
+    background: light-dark(#faf9f4, #191a18);
+}
+body,
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+#ux-shop {
+    max-width: 1180px;
+    margin: auto;
+    box-sizing: border-box;
+}
+#ux-shop header nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-weight: 600;
+}
+#ux-shop header nav a {
+    padding: 12px 0;
+}
+#ux-shop .ticket b {
+    white-space: nowrap;
+}
+#ux-shop .profile figure {
+    overflow: hidden;
+}
+@media (max-width: 440px) {
+    #ux-shop header nav {
+        gap: 12px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #ux-shop .photo svg {
+        transition: none;
+    }
+}
+
+#ux-shop {
+    --paper: light-dark(#faf9f4, #191a18);
+    --ink: light-dark(#191b17, #f8f7ef);
+    --rule: light-dark(#d5d5cd, #474943);
+    --label: #d1fc58;
+    container-type: inline-size;
+    background: var(--paper);
+    color: var(--ink);
+    font:
+        14px/1.4 'Instrument Sans Variable',
+        sans-serif;
+    padding: 0 4.5% 22px;
+}
+#ux-shop * {
+    box-sizing: border-box;
+}
+#ux-shop :is(header, footer, .row) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+#ux-shop header {
+    height: 74px;
+    border-bottom: 1px solid var(--rule);
+}
+#ux-shop a,
+#ux-shop .project {
+    color: inherit;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+}
+#ux-shop a:hover {
+    text-decoration: underline;
+}
+#ux-shop .project {
+    background: none;
+    border: 1px solid var(--rule);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+#ux-shop .project:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+#ux-shop .brand {
+    font:
+        bold 26px 'Instrument Sans Variable',
+        sans-serif;
+    letter-spacing: -0.9px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+#ux-shop .hero {
+    position: relative;
+    padding: 5.7cqw 0 6cqw;
+}
+#ux-shop h1 {
+    font:
+        bold 7.8cqw/0.95 'Instrument Sans Variable',
+        sans-serif;
+    letter-spacing: -0.038em;
+    color: inherit;
+    margin: 0;
+}
+#ux-shop .hero p {
+    margin: 2.4cqw 0 0;
+    font-weight: bold;
+    font-size: clamp(14px, 2.1cqw, 20px);
+    letter-spacing: -0.035em;
+}
+#ux-shop .ticket {
+    position: absolute;
+    right: 4%;
+    top: 21%;
+    transform: rotate(11deg);
+    background: var(--label);
+    color: #171a13;
+    padding: 1.55cqw;
+    width: 21%;
+    font:
+        bold 1.25cqw 'Geist Mono Variable',
+        monospace;
+    clip-path: polygon(0 0, 100% 0, 100% 44%, 96% 50%, 100% 56%, 100% 100%, 0 100%, 0 56%, 4% 50%, 0 44%);
+}
+#ux-shop .ticket b {
+    font:
+        bold 4.85cqw/1 'Instrument Sans Variable',
+        sans-serif;
+    letter-spacing: -0.04em;
+    display: block;
+    margin: 0.6cqw 0 1.4cqw;
+}
+#ux-shop .bars {
+    height: 3.3cqw;
+    background: repeating-linear-gradient(
+        90deg,
+        currentColor 0 2px,
+        transparent 2px 4px,
+        currentColor 4px 5px,
+        transparent 5px 7px,
+        currentColor 7px 11px,
+        transparent 11px 14px,
+        currentColor 14px 15px,
+        transparent 15px 17px
+    );
+}
+#ux-shop .shelf {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2cqw;
+}
+#ux-shop article {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+#ux-shop .photo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.42;
+    width: 100%;
+    background: light-dark(#eeede7, #30322e);
+    border-radius: 8px;
+    overflow: hidden;
+}
+#ux-shop .photo svg {
+    width: 93%;
+    height: auto;
+    transition: transform 0.25s;
+}
+#ux-shop .photo:hover svg {
+    transform: translateY(-3%) rotate(-3deg);
+}
+#ux-shop small {
+    font:
+        11px 'Geist Mono Variable',
+        monospace;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+#ux-shop article small {
+    margin: 17px 0 6px;
+}
+#ux-shop h2 {
+    color: inherit;
+    font:
+        bold clamp(18px, 2.45cqw, 26px)/1.08 'Instrument Sans Variable',
+        sans-serif;
+    letter-spacing: -0.024em;
+    margin: 0;
+}
+#ux-shop article p {
+    margin: 8px 0 18px;
+    font-size: 14px;
+    opacity: 0.8;
+    flex: 1;
+}
+#ux-shop article .row {
+    font-weight: bold;
+}
+#ux-shop footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    margin-top: 24px;
+    font-size: 13px;
+}
+@container (max-width:620px) {
+    #ux-shop .shelf {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    #ux-shop .ticket {
+        display: none;
+    }
+    #ux-shop h1 {
+        font-size: 10.4cqw;
+    }
+    #ux-shop .hero {
+        padding: 32px 0;
+    }
+    #ux-shop .hero p {
+        margin-top: 16px;
+    }
+    #ux-shop .brand {
+        font-size: 22px;
+    }
+    #ux-shop footer {
+        flex-wrap: wrap;
+    }
+    #ux-shop .project {
+        min-height: 44px;
+    }
+}
+#ux-shop .profile {
+    display: grid;
+    grid-template-columns: 42fr 54fr;
+    gap: 4%;
+    align-items: center;
+    margin: 5cqw 0 0;
+    padding: 4cqw 0 2cqw;
+    border-top: 1px solid var(--rule);
+}
+#ux-shop .profile figure {
+    margin: 0;
+    border-radius: 9px;
+    background: radial-gradient(ellipse at 30% 20%, light-dark(#f4f3ec, #464844), light-dark(#deded5, #272825));
+    display: grid;
+    align-items: center;
+    align-self: stretch;
+}
+#ux-shop .profile svg {
+    width: 100%;
+    display: block;
+}
+#ux-shop .profile h2 {
+    font-size: clamp(30px, 5.25cqw, 52px);
+    letter-spacing: -0.035em;
+    margin: 10px 0 16px;
+}
+#ux-shop .profile p {
+    font-size: clamp(14px, 1.65cqw, 17px);
+    margin: 0 0 13px;
+    line-height: 1.45;
+}
+#ux-shop .profile h3 {
+    font:
+        bold clamp(20px, 2.77cqw, 29px)/1.1 'Instrument Sans Variable',
+        sans-serif;
+    letter-spacing: -0.023em;
+    margin: 22px 0 6px;
+    color: inherit;
+}
+#ux-shop .profile nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+#ux-shop .profile nav a:first-child {
+    background: var(--label);
+    color: #171a13;
+    border-radius: 30px;
+    font-weight: bold;
+    padding: 13px 19px;
+}
+#ux-shop .profile small {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+}
+#ux-shop .profile small:before {
+    content: '';
+    width: 11px;
+    height: 11px;
+    background: var(--label);
+    border: 1px solid #222;
+    border-radius: 50%;
+}
+@container (max-width:680px) {
+    #ux-shop .profile {
+        display: block;
+        margin-top: 36px;
+        padding: 26px 0 0;
+    }
+    #ux-shop .profile figure {
+        margin-bottom: 26px;
+    }
+    #ux-shop .profile svg {
+        max-height: 340px;
+    }
+    #ux-shop .profile nav {
+        gap: 14px;
+        font-size: 13px;
+    }
+}
