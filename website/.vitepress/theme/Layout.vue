@@ -59,10 +59,16 @@ const projects = computed(() => [
                 >checkout.
             </div>
             <nav aria-label="Navigation">
-                <a :href="de ? '/en/' : '/de/'" :hreflang="de ? 'en' : 'de'" :aria-label="de ? 'English' : 'Deutsch'">{{
-                    de ? 'EN' : 'DE'
-                }}</a
-                ><a v-bind="newTab" :href="github">GitHub ↗</a>
+                <a
+                    data-matomo-action="Language Switch"
+                    :data-matomo-name="de ? 'EN' : 'DE'"
+                    :href="de ? '/en/' : '/de/'"
+                    :hreflang="de ? 'en' : 'de'"
+                    :aria-label="de ? 'English' : 'Deutsch'"
+                    >{{ de ? 'EN' : 'DE' }}</a
+                ><a v-bind="newTab" data-matomo-action="Repository" data-matomo-name="GitHub" :href="github"
+                    >GitHub ↗</a
+                >
             </nav>
         </header>
         <main v-if="page.isNotFound">
@@ -86,7 +92,12 @@ const projects = computed(() => [
                 </div>
             </div>
             <div class="shelf">
-                <article v-for="project in projects" :key="project.serial">
+                <article
+                    data-matomo-action="Project Click"
+                    :data-matomo-name="project.name"
+                    v-for="project in projects"
+                    :key="project.serial"
+                >
                     <a v-bind="newTab" class="photo" :href="project.href" :aria-label="project.name"
                         ><Package :name="project.name" :serial="project.serial" :color="project.color"
                     /></a>
@@ -136,9 +147,19 @@ const projects = computed(() => [
                         <p>I’m open to a permanent role, consulting work or a project we can build together.</p>
                     </template>
                     <nav :aria-label="de ? 'Kontakt' : 'Contact'">
-                        <a href="mailto:order@uxcart.de">{{ de ? 'Lass uns sprechen' : 'Let’s talk' }} ↗</a>
-                        <a v-bind="newTab" href="https://www.linkedin.com/in/stefan-eik-christiansen/">LinkedIn ↗</a>
-                        <a v-bind="newTab" :href="github">GitHub ↗</a>
+                        <a data-matomo-action="Contact" data-matomo-name="Email" href="mailto:order@uxcart.de"
+                            >{{ de ? 'Lass uns sprechen' : 'Let’s talk' }} ↗</a
+                        >
+                        <a
+                            v-bind="newTab"
+                            data-matomo-action="Contact"
+                            data-matomo-name="LinkedIn"
+                            href="https://www.linkedin.com/in/stefan-eik-christiansen/"
+                            >LinkedIn ↗</a
+                        >
+                        <a v-bind="newTab" data-matomo-action="Repository" data-matomo-name="GitHub" :href="github"
+                            >GitHub ↗</a
+                        >
                     </nav>
                 </div>
             </section>
@@ -146,9 +167,21 @@ const projects = computed(() => [
         <footer>
             <span>
                 {{ de ? 'Von' : 'By' }}
-                <a v-bind="newTab" :href="de ? profile : profile + 'en/'">Stefan Eik Christiansen ↗</a>
+                <a
+                    v-bind="newTab"
+                    data-matomo-action="Profile"
+                    data-matomo-name="Stefan Eik Christiansen"
+                    :href="de ? profile : profile + 'en/'"
+                    >Stefan Eik Christiansen ↗</a
+                >
             </span>
-            <a v-bind="newTab" :href="github + '?tab=repositories'">{{ de ? 'Alle Projekte' : 'All projects' }} ↗</a>
+            <a
+                v-bind="newTab"
+                data-matomo-action="Repository"
+                data-matomo-name="All projects"
+                :href="github + '?tab=repositories'"
+                >{{ de ? 'Alle Projekte' : 'All projects' }} ↗</a
+            >
         </footer>
     </div>
 </template>

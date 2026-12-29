@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const read = file => readFileSync(new URL('../website/.vitepress/dist/' + file, import.meta.url), 'utf8');
+const read = (file) => readFileSync(new URL('../website/.vitepress/dist/' + file, import.meta.url), 'utf8');
 
 test('default route opens English', () => {
     assert.match(read('index.html'), /content="0;url=\/en\/"/);
@@ -38,8 +38,25 @@ for (const locale of ['de', 'en']) {
                 assert.doesNotMatch(anchor, /target=|new-tab-hint/);
             }
         }
-        const cards = html.split('<article>').slice(1).map(part => part.split('</article>')[0]);
+        for (const [action, name] of [
+            ['Contact', 'Email'],
+            ['Contact', 'LinkedIn'],
+            ['Profile', 'Stefan Eik Christiansen'],
+            ['Repository', 'GitHub'],
+            ['Repository', 'All projects'],
+            ['Language Switch', de ? 'EN' : 'DE'],
+        ]) {
+            assert.ok(html.includes('data-matomo-action="' + action + '" data-matomo-name="' + name + '"'));
+        }
+        const cards = html
+            .split(/<article[^>]*>/)
+            .slice(1)
+            .map((part) => part.split('</article>')[0]);
         assert.equal(cards.length, 3);
+        assert.deepEqual(
+            [...html.matchAll(/data-matomo-action="Project Click" data-matomo-name="([^"]+)"/g)].map((m) => m[1]),
+            ['Manual Spec', 'IP2Location', 'Co-Create'],
+        );
         const destinations = [
             'https://checkout.uxcart.de/ShopwarePluginManualSpecification/' + (de ? 'de/' : ''),
             'https://github.com/stefan-eik-christiansen/SecIp2Location',
@@ -47,7 +64,7 @@ for (const locale of ['de', 'en']) {
         ];
         destinations.forEach((href, i) => {
             assert.ok(cards[i].includes('>SEC-00' + (i + 2) + '</text>'));
-            const links = [...cards[i].matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+            const links = [...cards[i].matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
             assert.deepEqual(links, [href, href, href]);
         });
     });

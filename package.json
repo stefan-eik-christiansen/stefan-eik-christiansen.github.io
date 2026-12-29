@@ -2,7 +2,7 @@
     "name": "checkout-uxcart",
     "private": true,
     "scripts": {
-        "test": "node --test tests/pages.test.mjs",
+        "test": "node --test tests/*.test.mjs",
         "docs:dev": "vitepress dev website --host 127.0.0.1",
         "docs:build": "vitepress build website",
         "docs:preview": "vitepress preview website --host 127.0.0.1"
