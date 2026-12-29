@@ -175,6 +175,9 @@ const projects = computed(() => [
                     >Stefan Eik Christiansen ↗</a
                 >
             </span>
+            <a v-bind="newTab" :href="de ? 'https://uxcart.de/datenschutz/' : 'https://uxcart.de/privacy/'"
+                >{{ de ? 'Datenschutz' : 'Privacy notice' }} ↗</a
+            >
             <a
                 v-bind="newTab"
                 data-matomo-action="Repository"

@@ -4,15 +4,15 @@ const choice = 'uxcart_analytics_v1';
 const cookieOptions = '; Domain=uxcart.de; Path=/; Secure; SameSite=Lax';
 const copy = {
     de: {
-        settings: 'Statistik-Cookies',
-        text: 'Darf UxCart mit Matomo Seitenaufrufe und Klicks auswerten? Ein Cookie auf uxcart.de erkennt diesen Browser bei späteren Besuchen auf UxCart und Checkout bis zu 13 Monate wieder. Deine Wahl gilt 6 Monate und lässt sich hier jederzeit ändern.',
+        settings: 'Cookies',
+        text: 'Darf UxCart Seitenaufrufe und Klicks auswerten?\nDu kannst deine Wahl hier jederzeit ändern.',
         yes: 'Erlauben',
         no: 'Ablehnen',
         saved: 'Auswahl gespeichert',
     },
     en: {
-        settings: 'Analytics cookies',
-        text: 'May UxCart use Matomo to measure page views and clicks? A cookie on uxcart.de recognises this browser on return visits to UxCart and Checkout for up to 13 months. Your choice lasts 6 months and you can change it here at any time.',
+        settings: 'Cookies',
+        text: 'May UxCart analyse page views and clicks?\nYou can change your choice here at any time.',
         yes: 'Allow',
         no: 'Decline',
         saved: 'Choice saved',
@@ -52,11 +52,12 @@ function consentControl(document, choose) {
     const style = document.createElement('style');
     style.textContent = `
         .ux-statistics {font: 14px/1.45 'Instrument Sans Variable', sans-serif; padding: 14px 0;}
-        .ux-statistics summary {cursor: pointer; font-weight: 600;}
-        .ux-statistics p {max-width: 76ch; margin: 8px 0;}
+        .ux-statistics summary {cursor: pointer; font-weight: 600; list-style: none;}
+        .ux-statistics summary::-webkit-details-marker {display: none;}
+        .ux-statistics p {white-space: pre-line; max-width: 76ch; margin: 8px 0;}
         .ux-statistics button {display:inline-block; font:inherit; border:1px solid currentColor; border-radius:24px;
             padding:10px 18px; margin-right:12px; background:transparent; color:inherit; cursor:pointer;}
-        .ux-statistics button:hover, .ux-statistics button[aria-pressed=true] {background:var(--ink);color:var(--paper);}
+        .ux-statistics button:hover {background: color-mix(in srgb, currentColor 8%, transparent);}
     `;
     document.head.appendChild(style);
     document.querySelector('footer').after(details);
