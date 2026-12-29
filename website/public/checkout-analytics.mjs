@@ -144,6 +144,8 @@ export function startTracking(browser, control = consentControl) {
         if (!initialized) initialize();
         if (previous) send('setReferrerUrl', previous);
         send('setCustomUrl', url);
+        send('setCustomDimension', 1, portfolio ? 'Portfolio' : 'Documentation');
+        send('setCustomDimension', 2, language.toUpperCase());
         send(
             'setDocumentTitle',
             (portfolio ? 'Portfolio' : 'Manual Spec') + ' / ' + language.toUpperCase() + ' / ' + document.title,

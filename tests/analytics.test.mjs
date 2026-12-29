@@ -113,3 +113,37 @@ test('withdrawal in another tab stops events and page views without a reload', (
     assert.equal(s.commands('trackEvent').length, 0);
     assert.equal(s.commands('trackPageView').length, 1);
 });
+
+test('action dimensions follow the page language and area on each view and click', () => {
+    const s = session(undefined, 'uxcart_analytics_v1=yes');
+    const spec = '/ShopwarePluginManualSpecification/';
+    for (const [path, lang] of [
+        ['/de/', 'de-DE'],
+        ['/en/', 'en-GB'],
+        [spec + 'en/', 'en'],
+        [spec + 'de/specification.html', 'de-DE'],
+    ]) {
+        s.browser.location.href = origin + path;
+        s.document.documentElement.lang = lang;
+        s.visit();
+        if (!path.startsWith(spec)) s.click();
+    }
+
+    const dimensions = {};
+    const actions = [];
+    for (const [method, id, value] of s.browser._paq) {
+        if (method === 'setCustomDimension') dimensions[id] = value;
+        if (method === 'trackPageView' || method === 'trackEvent') {
+            actions.push([method, dimensions[1], dimensions[2]]);
+        }
+    }
+    assert.deepEqual(actions, [
+        ['trackPageView', 'Portfolio', 'DE'],
+        ['trackEvent', 'Portfolio', 'DE'],
+        ['trackPageView', 'Portfolio', 'EN'],
+        ['trackEvent', 'Portfolio', 'EN'],
+        ['trackPageView', 'Documentation', 'EN'],
+        ['trackPageView', 'Documentation', 'DE'],
+    ]);
+    assert.equal(s.commands('trackGoal').length, 0);
+});
