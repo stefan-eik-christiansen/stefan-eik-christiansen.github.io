@@ -1,6 +1,9 @@
 html {
-    color-scheme: light dark;
+    color-scheme: light;
     background: light-dark(#faf9f4, #191a18);
+}
+html.dark {
+    color-scheme: dark;
 }
 body,
 h1,
@@ -23,6 +26,24 @@ p {
 #ux-shop header nav a {
     padding: 12px 0;
 }
+#ux-shop .appearance {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+#ux-shop .appearance:hover {
+    color: #e94b22;
+}
+#ux-shop .appearance:focus-visible {
+    outline: 3px solid #e94b22;
+    outline-offset: -3px;
+}
 #ux-shop .ticket b {
     white-space: nowrap;
 }
@@ -31,7 +52,17 @@ p {
 }
 @media (max-width: 440px) {
     #ux-shop header nav {
-        gap: 12px;
+        gap: 8px;
+    }
+}
+@media (max-width: 360px) {
+    #ux-shop header nav {
+        font-size: 13px;
+        gap: 6px;
+    }
+    #ux-shop .appearance {
+        width: 36px;
+        margin-right: -6px;
     }
 }
 
@@ -250,7 +281,7 @@ p {
         margin-top: 16px;
     }
     #ux-shop .brand {
-        font-size: clamp(19px, 6.4cqw, 26px);
+        font-size: clamp(17px, 5.85cqw, 26px);
     }
     #ux-shop footer {
         flex-wrap: wrap;

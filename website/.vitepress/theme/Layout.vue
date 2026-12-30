@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { useData } from 'vitepress';
 import Edition from './Edition.vue';
 import Package from './Package.vue';
-const { lang, page } = useData();
+const { lang, page, isDark } = useData();
 const de = computed(() => lang.value.startsWith('de'));
 const profile = 'https://uxcart.de/stefan-eik-christiansen/';
 const newTab = { target: '_blank', rel: 'noopener', 'aria-describedby': 'new-tab-hint' };
@@ -73,6 +73,18 @@ const projects = computed(() => [
                 ><a v-bind="newTab" data-matomo-action="Repository" data-matomo-name="GitHub" :href="github"
                     >GitHub ↗</a
                 >
+                <button
+                    class="appearance"
+                    type="button"
+                    :aria-label="de ? 'Dunkle Ansicht' : 'Dark mode'"
+                    :aria-pressed="isDark"
+                    @click="isDark = !isDark"
+                >
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" stroke-width="1.7" />
+                        <path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor" />
+                    </svg>
+                </button>
             </nav>
         </header>
         <main v-if="page.isNotFound">

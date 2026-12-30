@@ -34,6 +34,9 @@ for (const locale of ['de', 'en']) {
         assert.ok(html.includes('id="new-tab-hint" hidden>' + hint + '</span>'));
         const anchors = html.match(/<a [^>]+>/g);
         const home = de ? 'https://uxcart.de/' : 'https://uxcart.de/en/';
+        const mode = de ? 'Dunkle Ansicht' : 'Dark mode';
+        assert.ok(html.includes('aria-label="' + mode + '" aria-pressed="false"'));
+        assert.ok(html.includes('id="check-dark-mode"'));
         const brand = html.split('<div class="brand">')[1].split('</div>')[0];
         assert.ok(brand.includes('href="' + home + '"'));
         assert.equal(brand.replace(/<[^>]*>|\s/g, ''), 'UxCart.Checkout');
