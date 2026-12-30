@@ -191,7 +191,11 @@ p {
         transparent 15px 17px
     );
 }
+#ux-shop :is(.shelf, .profile, footer) {
+    border-top: 1px solid;
+}
 #ux-shop .shelf {
+    padding-top: 32px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
@@ -250,7 +254,6 @@ p {
     font-weight: bold;
 }
 #ux-shop footer {
-    border-top: 1px solid var(--rule);
     padding-top: 16px;
     margin-top: 24px;
     font-size: 13px;
@@ -286,6 +289,7 @@ p {
         right: 0;
     }
     #ux-shop .shelf {
+        padding-top: 30px;
         grid-template-columns: 1fr;
         gap: 36px;
     }
@@ -315,11 +319,10 @@ p {
     align-items: center;
     margin: 5cqw 0 0;
     padding: 4cqw 0 2cqw;
-    border-top: 1px solid var(--rule);
 }
 #ux-shop .profile figure {
     margin: 0;
-    border-radius: 9px;
+    border-radius: 8px;
     background: radial-gradient(ellipse at 30% 20%, light-dark(#f4f3ec, #464844), light-dark(#deded5, #272825));
     display: grid;
     align-items: center;
