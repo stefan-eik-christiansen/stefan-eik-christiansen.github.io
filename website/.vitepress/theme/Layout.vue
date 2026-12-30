@@ -175,6 +175,9 @@ const projects = computed(() => [
                     >Stefan Eik Christiansen ↗</a
                 >
             </span>
+            <a v-bind="newTab" href="https://uxcart.de/impressum/" hreflang="de"
+                >{{ de ? 'Impressum' : 'Legal notice (DE)' }} ↗</a
+            >
             <a v-bind="newTab" :href="de ? 'https://uxcart.de/datenschutz/' : 'https://uxcart.de/privacy/'"
                 >{{ de ? 'Datenschutz' : 'Privacy notice' }} ↗</a
             >

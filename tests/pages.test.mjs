@@ -21,6 +21,8 @@ for (const locale of ['de', 'en']) {
         const profile = 'https://uxcart.de/stefan-eik-christiansen/' + (de ? '' : 'en/');
         const footer = html.split('<footer>')[1].split('</footer>')[0];
         assert.ok(footer.includes('href="' + profile + '">Stefan Eik Christiansen ↗</a>'));
+        const legalLabel = de ? 'Impressum' : 'Legal notice (DE)';
+        assert.ok(footer.includes(`href="https://uxcart.de/impressum/" hreflang="de">${legalLabel} ↗</a>`));
         const privacy = de ? 'https://uxcart.de/datenschutz/' : 'https://uxcart.de/privacy/';
         const privacyLabel = de ? 'Datenschutz' : 'Privacy notice';
         assert.ok(footer.includes(`href="${privacy}">${privacyLabel} ↗</a>`));
@@ -31,7 +33,7 @@ for (const locale of ['de', 'en']) {
         const hint = de ? 'Öffnet in einem neuen Tab' : 'Opens in a new tab';
         assert.ok(html.includes('id="new-tab-hint" hidden>' + hint + '</span>'));
         const anchors = html.match(/<a [^>]+>/g);
-        assert.equal(anchors.length, 17);
+        assert.equal(anchors.length, 18);
         for (const anchor of anchors) {
             if (anchor.includes('href="https://')) {
                 assert.match(anchor, /target="_blank"/);
