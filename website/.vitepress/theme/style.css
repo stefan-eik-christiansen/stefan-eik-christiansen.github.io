@@ -13,18 +13,27 @@ p {
     margin: 0;
 }
 #ux-shop {
-    max-width: 1180px;
+    width: min(88%, 1210px);
     margin: auto;
     box-sizing: border-box;
 }
 #ux-shop header nav {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: clamp(16px, 2.2vw, 32px);
+    font-size: 16px;
+    line-height: 1.48;
     font-weight: 600;
 }
-#ux-shop header nav a {
-    padding: 12px 0;
+#ux-shop header nav a:not([hreflang]) {
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 8px 17px;
+}
+#ux-shop header nav a:not([hreflang]):hover {
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
 }
 #ux-shop .appearance {
     display: grid;
@@ -50,21 +59,6 @@ p {
 #ux-shop .profile figure {
     overflow: hidden;
 }
-@media (max-width: 440px) {
-    #ux-shop header nav {
-        gap: 8px;
-    }
-}
-@media (max-width: 360px) {
-    #ux-shop header nav {
-        font-size: 13px;
-        gap: 6px;
-    }
-    #ux-shop .appearance {
-        width: 36px;
-        margin-right: -6px;
-    }
-}
 
 #ux-shop {
     --paper: light-dark(#faf9f4, #191a18);
@@ -77,22 +71,20 @@ p {
     font:
         14px/1.4 'Instrument Sans Variable',
         sans-serif;
-    padding: 0 4.5% 22px;
+    padding-bottom: 22px;
 }
 #ux-shop * {
     box-sizing: border-box;
 }
-#ux-shop :is(header, footer, .row) {
+#ux-shop :where(header, footer, .row) {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
 }
 #ux-shop header {
-    min-height: 74px;
-    flex-wrap: wrap;
-    padding-block: 10px;
-    border-bottom: 1px solid var(--rule);
+    height: 88px;
+    border-bottom: 2px solid;
 }
 #ux-shop a,
 #ux-shop .project {
@@ -120,7 +112,7 @@ p {
 }
 #ux-shop .brand {
     font:
-        500 30px 'Instrument Sans Variable',
+        500 30px/1.48 'Instrument Sans Variable',
         sans-serif;
     letter-spacing: -.05em;
     display: flex;
@@ -134,8 +126,8 @@ p {
     font-weight: 700;
 }
 #ux-shop .brand-home svg {
-    width: 1.07em;
-    height: 1.07em;
+    width: 32px;
+    height: 32px;
 }
 #ux-shop .brand-dot {
     color: #e94b22;
@@ -147,7 +139,7 @@ p {
 }
 #ux-shop .hero {
     position: relative;
-    padding: 5.7cqw 0 6cqw;
+    padding: clamp(42px, 5vw, 82px) 0;
 }
 #ux-shop h1 {
     font:
@@ -202,7 +194,7 @@ p {
 #ux-shop .shelf {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2cqw;
+    gap: 22px;
 }
 #ux-shop article {
     min-width: 0;
@@ -263,25 +255,51 @@ p {
     margin-top: 24px;
     font-size: 13px;
 }
-@container (max-width:620px) {
+@media (max-width: 850px) {
+    #ux-shop header {
+        height: auto;
+        padding: 18px 0;
+        flex-wrap: wrap;
+    }
+    #ux-shop header nav,
+    #ux-shop .shelf {
+        gap: 16px;
+    }
+}
+@media (max-width: 700px) {
+    #ux-shop header {
+        position: relative;
+        display: block;
+    }
+    #ux-shop header nav {
+        margin-top: 16px;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: clamp(13px, 3.55vw, 16px);
+    }
+    #ux-shop header nav a:not([hreflang]) {
+        padding: 6px 9px;
+    }
+    #ux-shop .appearance {
+        position: absolute;
+        top: 17px;
+        right: 0;
+    }
     #ux-shop .shelf {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 36px;
     }
     #ux-shop .ticket {
         display: none;
     }
     #ux-shop h1 {
-        font-size: 10.4cqw;
-    }
-    #ux-shop .hero {
-        padding: 32px 0;
+        font-size: 10vw;
     }
     #ux-shop .hero p {
         margin-top: 16px;
     }
     #ux-shop .brand {
-        font-size: clamp(17px, 5.85cqw, 26px);
+        font-size: clamp(23px, 7vw, 30px);
     }
     #ux-shop footer {
         flex-wrap: wrap;
@@ -292,8 +310,8 @@ p {
 }
 #ux-shop .profile {
     display: grid;
-    grid-template-columns: 42fr 54fr;
-    gap: 4%;
+    grid-template-columns: 37% 1fr;
+    gap: 5%;
     align-items: center;
     margin: 5cqw 0 0;
     padding: 4cqw 0 2cqw;
@@ -357,7 +375,7 @@ p {
     border: 1px solid #222;
     border-radius: 50%;
 }
-@container (max-width:680px) {
+@media (max-width: 700px) {
     #ux-shop .profile {
         display: block;
         margin-top: 36px;
@@ -367,7 +385,7 @@ p {
         margin-bottom: 26px;
     }
     #ux-shop .profile svg {
-        max-height: 340px;
+        max-height: 270px;
     }
     #ux-shop .profile nav {
         gap: 14px;
