@@ -46,17 +46,21 @@ const projects = computed(() => [
         <span id="new-tab-hint" hidden>{{ de ? 'Öffnet in einem neuen Tab' : 'Opens in a new tab' }}</span>
         <header>
             <div class="brand">
-                <svg
-                    width="30"
-                    height="31"
-                    viewBox="0 0 32 32"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.4"
-                    aria-hidden="true"
-                >
-                    <path d="M4 10h24l2 19H2zM10 11V8a6 6 0 0 1 12 0v3M10 19l4 4 8-9" /></svg
-                >checkout.
+                <a class="brand-home" :href="de ? 'https://uxcart.de/' : 'https://uxcart.de/en/'">
+                    <svg
+                        width="32"
+                        height="32"
+                        viewBox="0 0 32 32"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.4"
+                        aria-hidden="true"
+                    >
+                        <path d="M4 10h24l2 19H2zM10 11V8a6 6 0 0 1 12 0v3M10 19l4 4 8-9" />
+                    </svg>UxCart
+                </a>
+                <span class="brand-dot" aria-hidden="true">.</span>
+                <span>Checkout</span>
             </div>
             <nav aria-label="Navigation">
                 <a
@@ -77,8 +81,8 @@ const projects = computed(() => [
         </main>
         <main v-else>
             <div class="hero">
-                <h1 v-if="de">Ich checke ein.<br />Du checkst aus.</h1>
-                <h1 v-else>Check out what<br />I’ve checked in.</h1>
+                <h1 v-if="de">Ich checke ein.<br />Du checkst aus</h1>
+                <h1 v-else>Check out what<br />I’ve checked in</h1>
                 <p>
                     {{
                         de
@@ -123,12 +127,12 @@ const projects = computed(() => [
                 <div>
                     <template v-if="de"
                         ><small>Open Source. Offen für Neues.</small>
-                        <h2 id="sec-title">Der Kopf dahinter.</h2>
+                        <h2 id="sec-title">Der Kopf dahinter</h2>
                         <p>
                             Ich bin <strong>Stefan Eik Christiansen</strong>. Ich entwickle Software für Shopware und
                             den E-Commerce. Dabei frage ich mich immer wieder, ob’s auch einfacher geht.
                         </p>
-                        <h3>Die Software ist kostenlos.<br />Meine Erfahrung ist unbezahlbar.</h3>
+                        <h3>Die Software ist kostenlos.<br />Meine Erfahrung ist unbezahlbar</h3>
                         <p>Über mein Honorar können wir trotzdem reden.</p>
                         <p>
                             Ob Festanstellung, Beratung oder gemeinsames Projekt – ich freue mich darauf, dich
@@ -137,12 +141,12 @@ const projects = computed(() => [
                     </template>
                     <template v-else>
                         <small>Open source. Open to opportunities.</small>
-                        <h2 id="sec-title">The mind behind it.</h2>
+                        <h2 id="sec-title">The mind behind it</h2>
                         <p>
                             I’m <strong>Stefan Eik Christiansen</strong>. I build software for Shopware and e-commerce.
                             I keep asking myself whether there’s a simpler way.
                         </p>
-                        <h3>The software is free.<br />My experience is priceless.</h3>
+                        <h3>The software is free.<br />My experience is priceless</h3>
                         <p>We can still talk about my rates.</p>
                         <p>I’m open to a permanent role, consulting work or a project we can build together.</p>
                     </template>

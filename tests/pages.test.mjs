@@ -15,7 +15,7 @@ for (const locale of ['de', 'en']) {
         assert.ok(html.includes('lang="' + (de ? 'de-DE' : 'en-GB') + '"'));
         assert.ok(html.includes('href="/' + (de ? 'en' : 'de') + '/"'));
         assert.ok(html.includes('https://checkout.uxcart.de/' + locale + '/'));
-        assert.ok(html.includes(de ? 'Der Kopf dahinter.' : 'The mind behind it.'));
+        assert.ok(html.includes(de ? 'Der Kopf dahinter' : 'The mind behind it'));
         assert.ok(html.includes(de ? '1 von 1' : '1 of 1'));
         assert.match(html, />\s*SEC-001\s*<\/text>/);
         const profile = 'https://uxcart.de/stefan-eik-christiansen/' + (de ? '' : 'en/');
@@ -33,9 +33,15 @@ for (const locale of ['de', 'en']) {
         const hint = de ? 'Öffnet in einem neuen Tab' : 'Opens in a new tab';
         assert.ok(html.includes('id="new-tab-hint" hidden>' + hint + '</span>'));
         const anchors = html.match(/<a [^>]+>/g);
-        assert.equal(anchors.length, 18);
+        const home = de ? 'https://uxcart.de/' : 'https://uxcart.de/en/';
+        const brand = html.split('<div class="brand">')[1].split('</div>')[0];
+        assert.ok(brand.includes('href="' + home + '"'));
+        assert.equal(brand.replace(/<[^>]*>|\s/g, ''), 'UxCart.Checkout');
+        assert.match(brand, /<svg[^>]*>.*<\/svg>\s*UxCart\s*<\/a>/);
+        assert.equal(brand.match(/<a /g).length, 1);
+        assert.equal(anchors.length, 19);
         for (const anchor of anchors) {
-            if (anchor.includes('href="https://')) {
+            if (anchor.includes('href="https://') && !anchor.includes('href="' + home + '"')) {
                 assert.match(anchor, /target="_blank"/);
                 assert.match(anchor, /rel="noopener"/);
                 assert.match(anchor, /aria-describedby="new-tab-hint"/);

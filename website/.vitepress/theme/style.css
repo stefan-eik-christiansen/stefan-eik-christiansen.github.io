@@ -58,7 +58,9 @@ p {
     gap: 10px;
 }
 #ux-shop header {
-    height: 74px;
+    min-height: 74px;
+    flex-wrap: wrap;
+    padding-block: 10px;
     border-bottom: 1px solid var(--rule);
 }
 #ux-shop a,
@@ -87,12 +89,30 @@ p {
 }
 #ux-shop .brand {
     font:
-        bold 26px 'Instrument Sans Variable',
+        500 30px 'Instrument Sans Variable',
         sans-serif;
-    letter-spacing: -0.9px;
+    letter-spacing: -.05em;
     display: flex;
     align-items: center;
-    gap: 7px;
+    white-space: nowrap;
+}
+#ux-shop .brand-home {
+    display: inline-flex;
+    align-items: center;
+    gap: .3em;
+    font-weight: 700;
+}
+#ux-shop .brand-home svg {
+    width: 1.07em;
+    height: 1.07em;
+}
+#ux-shop .brand-dot {
+    color: #e94b22;
+    font-weight: 700;
+}
+#ux-shop .brand-home:focus-visible {
+    outline: 3px solid #e94b22;
+    outline-offset: 4px;
 }
 #ux-shop .hero {
     position: relative;
@@ -230,7 +250,7 @@ p {
         margin-top: 16px;
     }
     #ux-shop .brand {
-        font-size: 22px;
+        font-size: clamp(19px, 6.4cqw, 26px);
     }
     #ux-shop footer {
         flex-wrap: wrap;
