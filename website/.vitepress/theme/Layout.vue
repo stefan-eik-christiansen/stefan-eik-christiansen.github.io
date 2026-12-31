@@ -8,6 +8,7 @@ const de = computed(() => lang.value.startsWith('de'));
 const profile = 'https://uxcart.de/stefan-eik-christiansen/';
 const newTab = { target: '_blank', rel: 'noopener', 'aria-describedby': 'new-tab-hint' };
 const github = 'https://github.com/stefan-eik-christiansen';
+const projectArrow = (href) => new URL(href).hostname === 'checkout.uxcart.de' ? '' : ' ↗';
 const projects = computed(() => [
     {
         name: 'Manual Spec',
@@ -119,7 +120,7 @@ const projects = computed(() => [
                     /></a>
                     <small>{{ project[de ? 'de' : 'en'][0] }}</small>
                     <h2>
-                        <a v-bind="newTab" :href="project.href">{{ project.name }}</a>
+                        <a v-bind="newTab" :href="project.href">{{ project.name }}{{ projectArrow(project.href) }}</a>
                     </h2>
                     <p>{{ project[de ? 'de' : 'en'][1] }}</p>
                     <div class="row">
@@ -129,7 +130,7 @@ const projects = computed(() => [
                             class="project"
                             :href="project.href"
                             :aria-label="(de ? 'Zum Projekt ' : 'Check out ') + project.name"
-                            >{{ de ? 'Zum Projekt' : 'Check out' }} ↗</a
+                            >{{ de ? 'Zum Projekt' : 'Check out' }}{{ projectArrow(project.href) }}</a
                         >
                     </div>
                 </article>
@@ -164,7 +165,7 @@ const projects = computed(() => [
                     </template>
                     <nav :aria-label="de ? 'Kontakt' : 'Contact'">
                         <a data-matomo-action="Contact" data-matomo-name="Email" href="mailto:order@uxcart.de"
-                            >{{ de ? 'Lass uns sprechen' : 'Let’s talk' }} ↗</a
+                            >{{ de ? 'Lass uns sprechen' : 'Let’s talk' }}</a
                         >
                         <a
                             v-bind="newTab"
@@ -191,19 +192,21 @@ const projects = computed(() => [
                     >Stefan Eik Christiansen ↗</a
                 >
             </span>
-            <a v-bind="newTab" href="https://uxcart.de/impressum/" hreflang="de"
-                >{{ de ? 'Impressum' : 'Legal notice (DE)' }} ↗</a
-            >
-            <a v-bind="newTab" :href="de ? 'https://uxcart.de/datenschutz/' : 'https://uxcart.de/privacy/'"
-                >{{ de ? 'Datenschutz' : 'Privacy notice' }} ↗</a
-            >
-            <a
-                v-bind="newTab"
-                data-matomo-action="Repository"
-                data-matomo-name="All projects"
-                :href="github + '?tab=repositories'"
-                >{{ de ? 'Alle Projekte' : 'All projects' }} ↗</a
-            >
+            <div>
+                <a v-bind="newTab" href="https://uxcart.de/impressum/" hreflang="de"
+                    >{{ de ? 'Impressum' : 'Legal notice (DE)' }} ↗</a
+                >
+                <a v-bind="newTab" :href="de ? 'https://uxcart.de/datenschutz/' : 'https://uxcart.de/privacy/'"
+                    >{{ de ? 'Datenschutz' : 'Privacy notice' }} ↗</a
+                >
+                <a
+                    v-bind="newTab"
+                    data-matomo-action="Repository"
+                    data-matomo-name="All projects"
+                    :href="github + '?tab=repositories'"
+                    >{{ de ? 'Alle Projekte' : 'All projects' }} ↗</a
+                >
+            </div>
         </footer>
     </div>
 </template>

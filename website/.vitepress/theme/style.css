@@ -71,7 +71,6 @@ p {
     font:
         14px/1.4 'Instrument Sans Variable',
         sans-serif;
-    padding-bottom: 22px;
 }
 #ux-shop * {
     box-sizing: border-box;
@@ -254,9 +253,20 @@ p {
     font-weight: bold;
 }
 #ux-shop footer {
-    padding-top: 16px;
+    padding: 32px 0 60px;
     margin-top: 24px;
+    gap: 24px;
+    flex-wrap: wrap;
     font-size: 13px;
+}
+#ux-shop footer div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+#ux-shop footer a:hover {
+    text-underline-offset: 5px;
 }
 @media (max-width: 850px) {
     #ux-shop header {
@@ -304,9 +314,6 @@ p {
     }
     #ux-shop .brand {
         font-size: clamp(23px, 7vw, 30px);
-    }
-    #ux-shop footer {
-        flex-wrap: wrap;
     }
     #ux-shop .project {
         min-height: 44px;
