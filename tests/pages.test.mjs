@@ -28,8 +28,8 @@ for (const locale of ['de', 'en']) {
         assert.ok(footer.includes(`href="${privacy}">${privacyLabel}</a>`));
         const contact = html.split('<nav aria-label="' + (de ? 'Kontakt' : 'Contact') + '">')[1].split('</nav>')[0];
         assert.ok(contact.includes('href="mailto:order@uxcart.de">' + (de ? 'Lass uns sprechen' : 'Let’s talk')));
-        assert.ok(contact.includes('href="https://www.linkedin.com/in/stefan-eik-christiansen/"'));
-        assert.ok(contact.includes('href="https://github.com/stefan-eik-christiansen"'));
+        assert.ok(contact.includes('href="https://www.linkedin.com/in/stefan-eik-christiansen/">LinkedIn ↗</a>'));
+        assert.ok(contact.includes('href="https://github.com/stefan-eik-christiansen">GitHub ↗</a>'));
         const hint = de ? 'Öffnet in einem neuen Tab' : 'Opens in a new tab';
         assert.ok(html.includes('id="new-tab-hint" hidden>' + hint + '</span>'));
         const anchors = html.match(/<a [^>]+>/g);

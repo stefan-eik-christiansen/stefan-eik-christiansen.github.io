@@ -172,10 +172,10 @@ const projects = computed(() => [
                             data-matomo-action="Contact"
                             data-matomo-name="LinkedIn"
                             href="https://www.linkedin.com/in/stefan-eik-christiansen/"
-                            >LinkedIn</a
+                            >LinkedIn ↗</a
                         >
                         <a v-bind="newTab" data-matomo-action="Repository" data-matomo-name="GitHub" :href="github"
-                            >GitHub</a
+                            >GitHub ↗</a
                         >
                     </nav>
                 </div>
