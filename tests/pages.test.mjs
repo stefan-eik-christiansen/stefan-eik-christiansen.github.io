@@ -20,12 +20,12 @@ for (const locale of ['de', 'en']) {
         assert.match(html, />\s*SEC-001\s*<\/text>/);
         const profile = 'https://uxcart.de/stefan-eik-christiansen/' + (de ? '' : 'en/');
         const footer = html.split('<footer>')[1].split('</footer>')[0];
-        assert.ok(footer.includes('href="' + profile + '">Stefan Eik Christiansen ↗</a>'));
+        assert.ok(footer.includes('href="' + profile + '">Stefan Eik Christiansen</a>'));
         const legalLabel = de ? 'Impressum' : 'Legal notice (DE)';
-        assert.ok(footer.includes(`href="https://uxcart.de/impressum/" hreflang="de">${legalLabel} ↗</a>`));
+        assert.ok(footer.includes(`href="https://uxcart.de/impressum/" hreflang="de">${legalLabel}</a>`));
         const privacy = de ? 'https://uxcart.de/datenschutz/' : 'https://uxcart.de/privacy/';
         const privacyLabel = de ? 'Datenschutz' : 'Privacy notice';
-        assert.ok(footer.includes(`href="${privacy}">${privacyLabel} ↗</a>`));
+        assert.ok(footer.includes(`href="${privacy}">${privacyLabel}</a>`));
         const contact = html.split('<nav aria-label="' + (de ? 'Kontakt' : 'Contact') + '">')[1].split('</nav>')[0];
         assert.ok(contact.includes('href="mailto:order@uxcart.de">' + (de ? 'Lass uns sprechen' : 'Let’s talk')));
         assert.ok(contact.includes('href="https://www.linkedin.com/in/stefan-eik-christiansen/"'));
