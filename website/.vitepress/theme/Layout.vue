@@ -63,6 +63,9 @@ const projects = computed(() => [
                 <span>Checkout</span>
             </div>
             <nav aria-label="Navigation">
+                <a v-bind="newTab" data-matomo-action="Repository" data-matomo-name="GitHub" :href="github"
+                    >GitHub</a
+                >
                 <a
                     data-matomo-action="Language Switch"
                     :data-matomo-name="de ? 'EN' : 'DE'"
@@ -70,8 +73,6 @@ const projects = computed(() => [
                     :hreflang="de ? 'en' : 'de'"
                     :aria-label="de ? 'English' : 'Deutsch'"
                     >{{ de ? 'EN' : 'DE' }}</a
-                ><a v-bind="newTab" data-matomo-action="Repository" data-matomo-name="GitHub" :href="github"
-                    >GitHub</a
                 >
                 <button
                     class="appearance"

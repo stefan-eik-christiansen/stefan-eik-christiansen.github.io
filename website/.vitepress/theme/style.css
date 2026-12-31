@@ -286,12 +286,18 @@ p {
     }
     #ux-shop header nav {
         margin-top: 16px;
-        justify-content: space-between;
+        justify-content: flex-end;
         gap: 8px;
         font-size: clamp(13px, 3.55vw, 16px);
     }
     #ux-shop header nav a:not([hreflang]) {
         padding: 6px 9px;
+    }
+    #ux-shop header nav [hreflang] {
+        position: absolute;
+        right: 36px;
+        top: 18px;
+        padding: 10px;
     }
     #ux-shop .appearance {
         position: absolute;
@@ -317,6 +323,11 @@ p {
     }
     #ux-shop .project {
         min-height: 44px;
+    }
+}
+@media (max-width: 340px) {
+    #ux-shop .brand {
+        font-size: 6.5vw;
     }
 }
 #ux-shop .profile {
