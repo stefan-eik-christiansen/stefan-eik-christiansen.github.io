@@ -1,10 +1,10 @@
 <script setup>
 import { computed } from 'vue';
 import { useData } from 'vitepress';
-import Edition from './Edition.vue';
-import Package from './Package.vue';
 const { lang, page, isDark } = useData();
 const de = computed(() => lang.value.startsWith('de'));
+const local = !import.meta.env.SSR && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const images = local ? '/img' : 'https://uxcart.de/img';
 const profile = 'https://uxcart.de/stefan-eik-christiansen/';
 const newTab = { target: '_blank', rel: 'noopener', 'aria-describedby': 'new-tab-hint' };
 const github = 'https://github.com/stefan-eik-christiansen';
@@ -12,7 +12,6 @@ const projects = computed(() => [
     {
         name: 'Manual Spec',
         serial: 'SEC-002',
-        color: '#ac9afd',
         href: 'https://checkout.uxcart.de/ShopwarePluginManualSpecification/' + (de.value ? 'de/' : ''),
         de: [
             'Standardentwurf',
@@ -23,7 +22,6 @@ const projects = computed(() => [
     {
         name: 'IP2Location',
         serial: 'SEC-003',
-        color: '#ff8a53',
         href: github + '/SecIp2Location',
         de: ['Shopware-Plugin', 'Zeige Besuchern deines Shops passende Standorte in ihrer Nähe.'],
         en: ['Shopware plugin', 'Show visitors nearby locations on your Shopware pages.'],
@@ -31,7 +29,6 @@ const projects = computed(() => [
     {
         name: 'Co-Create',
         serial: 'SEC-004',
-        color: '#aedce9',
         href: github + '/SecCoCreateElement',
         de: [
             'Shopware-Plugin',
@@ -46,24 +43,12 @@ const projects = computed(() => [
         <span id="new-tab-hint" hidden>{{ de ? 'Öffnet in einem neuen Tab' : 'Opens in a new tab' }}</span>
         <header>
             <div class="brand">
-                <a class="brand-home" :href="de ? 'https://uxcart.de/' : 'https://uxcart.de/en/'">
-                    <svg
-                        width="32"
-                        height="32"
-                        viewBox="0 0 32 32"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.4"
-                        aria-hidden="true"
-                    >
-                        <path d="M4 10h24l2 19H2zM10 11V8a6 6 0 0 1 12 0v3M10 19l4 4 8-9" />
-                    </svg>UxCart
-                </a>
+                <a class="brand-home" :href="de ? 'https://uxcart.de/' : 'https://uxcart.de/en/'">UxCart</a>
                 <span class="brand-dot" aria-hidden="true">.</span>
                 <span>Checkout</span>
             </div>
             <nav aria-label="Navigation">
-                <a v-bind="newTab" data-matomo-action="Repository" data-matomo-name="GitHub" :href="github"
+                <a class="out" v-bind="newTab" data-matomo-action="Repository" data-matomo-name="GitHub" :href="github"
                     >GitHub</a
                 >
                 <a
@@ -81,10 +66,6 @@ const projects = computed(() => [
                     :aria-pressed="isDark"
                     @click="isDark = !isDark"
                 >
-                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" stroke-width="1.7" />
-                        <path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor" />
-                    </svg>
                 </button>
             </nav>
         </header>
@@ -96,7 +77,7 @@ const projects = computed(() => [
             <div class="hero">
                 <h1 v-if="de">Ich checke ein.<br />Du checkst aus</h1>
                 <h1 v-else>Check out what<br />I’ve checked in</h1>
-                <p>
+                <p class="lead">
                     {{
                         de
                             ? 'Keine Kreditkarte. Versandkostenfrei. Open Source.'
@@ -108,7 +89,7 @@ const projects = computed(() => [
                     <div class="bars"></div>
                 </div>
             </div>
-            <div class="shelf">
+            <div class="shelf grid">
                 <article
                     data-matomo-action="Project Click"
                     :data-matomo-name="project.name"
@@ -116,10 +97,10 @@ const projects = computed(() => [
                     :key="project.serial"
                 >
                     <a v-bind="newTab" class="photo" :href="project.href" :aria-label="project.name"
-                        ><Package :name="project.name" :serial="project.serial" :color="project.color"
+                        ><img :src="`${images}/${project.serial}.svg`" width="250" height="178" alt=""
                     /></a>
                     <small>{{ project[de ? 'de' : 'en'][0] }}</small>
-                    <h2>
+                    <h2 class="project-title">
                         <a v-bind="newTab" :href="project.href">{{ project.name }}</a>
                     </h2>
                     <p>{{ project[de ? 'de' : 'en'][1] }}</p>
@@ -135,8 +116,15 @@ const projects = computed(() => [
                     </div>
                 </article>
             </div>
-            <section class="profile" aria-labelledby="sec-title">
-                <figure><Edition :de="de" /></figure>
+            <section class="profile contact" aria-labelledby="sec-title">
+                <figure class="edition">
+                    <img
+                        :src="`${images}/SEC-001-${de ? 'de' : 'en'}.svg`"
+                        width="390"
+                        height="408"
+                        :alt="de ? 'Mattschwarze SEC-Box, 1 von 1' : 'Matte black SEC box, 1 of 1'"
+                    />
+                </figure>
                 <div>
                     <template v-if="de"
                         ><small>Open Source. Offen für Neues.</small>
@@ -163,8 +151,13 @@ const projects = computed(() => [
                         <p>We can still talk about my rates.</p>
                         <p>I’m open to a permanent role, consulting work or a project we can build together.</p>
                     </template>
-                    <nav :aria-label="de ? 'Kontakt' : 'Contact'">
-                        <a data-matomo-action="Contact" data-matomo-name="Email" href="mailto:order@uxcart.de"
+                    <nav class="links" :aria-label="de ? 'Kontakt' : 'Contact'">
+                        <a
+                            v-bind="newTab"
+                            class="cta"
+                            data-matomo-action="Contact"
+                            data-matomo-name="Appointment"
+                            :href="de ? 'https://uxcart.de/termin/' : 'https://uxcart.de/en/appointment/'"
                             >{{ de ? 'Lass uns sprechen' : 'Let’s talk' }}</a
                         >
                         <a

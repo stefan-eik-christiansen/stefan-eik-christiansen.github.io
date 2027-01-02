@@ -17,7 +17,9 @@ for (const locale of ['de', 'en']) {
         assert.ok(html.includes('https://checkout.uxcart.de/' + locale + '/'));
         assert.ok(html.includes(de ? 'Der Kopf dahinter' : 'The mind behind it'));
         assert.ok(html.includes(de ? '1 von 1' : '1 of 1'));
-        assert.match(html, />\s*SEC-001\s*<\/text>/);
+        assert.ok(html.includes('href="https://uxcart.de/brand.css"'));
+        assert.ok(html.includes('href="https://uxcart.de/img/mark.svg"'));
+        assert.ok(html.includes(`src="https://uxcart.de/img/SEC-001-${locale}.svg"`));
         const profile = 'https://uxcart.de/stefan-eik-christiansen/' + (de ? '' : 'en/');
         const footer = html.split('<footer>')[1].split('</footer>')[0];
         assert.ok(footer.includes('href="' + profile + '">Stefan Eik Christiansen</a>'));
@@ -26,8 +28,10 @@ for (const locale of ['de', 'en']) {
         const privacy = de ? 'https://uxcart.de/datenschutz/' : 'https://uxcart.de/privacy/';
         const privacyLabel = de ? 'Datenschutz' : 'Privacy notice';
         assert.ok(footer.includes(`href="${privacy}">${privacyLabel}</a>`));
-        const contact = html.split('<nav aria-label="' + (de ? 'Kontakt' : 'Contact') + '">')[1].split('</nav>')[0];
-        assert.ok(contact.includes('href="mailto:order@uxcart.de">' + (de ? 'Lass uns sprechen' : 'Let’s talk')));
+        const contact = html.split('<nav class="links" aria-label="' + (de ? 'Kontakt' : 'Contact') + '">')[1].split('</nav>')[0];
+        const appointment = de ? 'https://uxcart.de/termin/' : 'https://uxcart.de/en/appointment/';
+        assert.ok(contact.includes('href="' + appointment + '">' + (de ? 'Lass uns sprechen' : 'Let’s talk')));
+        assert.doesNotMatch(contact, /mailto:/);
         assert.ok(contact.includes('href="https://www.linkedin.com/in/stefan-eik-christiansen/">LinkedIn ↗</a>'));
         assert.ok(contact.includes('href="https://github.com/stefan-eik-christiansen">GitHub ↗</a>'));
         const hint = de ? 'Öffnet in einem neuen Tab' : 'Opens in a new tab';
@@ -40,7 +44,7 @@ for (const locale of ['de', 'en']) {
         const brand = html.split('<div class="brand">')[1].split('</div>')[0];
         assert.ok(brand.includes('href="' + home + '"'));
         assert.equal(brand.replace(/<[^>]*>|\s/g, ''), 'UxCart.Checkout');
-        assert.match(brand, /<svg[^>]*>.*<\/svg>\s*UxCart\s*<\/a>/);
+        assert.match(brand, /<a class="brand-home"[^>]*>\s*UxCart\s*<\/a>/);
         assert.equal(brand.match(/<a /g).length, 1);
         assert.equal(anchors.length, 19);
         for (const anchor of anchors) {
@@ -53,7 +57,7 @@ for (const locale of ['de', 'en']) {
             }
         }
         for (const [action, name] of [
-            ['Contact', 'Email'],
+            ['Contact', 'Appointment'],
             ['Contact', 'LinkedIn'],
             ['Profile', 'Stefan Eik Christiansen'],
             ['Repository', 'GitHub'],
@@ -77,9 +81,17 @@ for (const locale of ['de', 'en']) {
             'https://github.com/stefan-eik-christiansen/SecCoCreateElement',
         ];
         destinations.forEach((href, i) => {
-            assert.ok(cards[i].includes('>SEC-00' + (i + 2) + '</text>'));
+            assert.ok(cards[i].includes('src="https://uxcart.de/img/SEC-00' + (i + 2) + '.svg"'));
             const links = [...cards[i].matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
             assert.deepEqual(links, [href, href, href]);
         });
     });
 }
+
+test('Checkout uses the shared consent module and brand assets', () => {
+    assert.ok(read('checkout-analytics.mjs').includes('https://uxcart.de/consent/banner.js'));
+    for (const locale of ['de', 'en']) {
+        const html = read(locale + '/index.html');
+        assert.doesNotMatch(html, /href="\/mark.svg"|href="\/assets\/[^"]+\.woff2"/);
+    }
+});

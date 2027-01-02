@@ -2,34 +2,16 @@ const tracker = 'https://mat.uxcart.de/';
 const origin = 'https://checkout.uxcart.de';
 const choice = 'uxcart_analytics_v1';
 const cookieOptions = '; Domain=uxcart.de; Path=/; Secure; SameSite=Lax';
-const copy = {
-    de: {
-        settings: 'Cookies',
-        text: 'Darf UxCart Seitenaufrufe und Klicks auswerten?\nDu kannst deine Wahl hier jederzeit ändern.',
-        yes: 'Erlauben',
-        no: 'Ablehnen',
-        saved: 'Auswahl gespeichert',
-    },
-    en: {
-        settings: 'Cookies',
-        text: 'May UxCart analyse page views and clicks?\nYou can change your choice here at any time.',
-        yes: 'Allow',
-        no: 'Decline',
-        saved: 'Choice saved',
-    },
-};
 
-function preference({ document, navigator }) {
+function preference({ document, navigator, location }, previewChoice) {
     if (
         navigator.doNotTrack === '1' ||
         navigator.globalPrivacyControl === true ||
         /(?:^|;\s*)mtm_consent_removed=/.test(document.cookie)
     )
         return 'blocked';
-    return document.cookie
-        .split(/;\s*/)
-        .find((value) => value.startsWith(choice + '='))
-        ?.split('=')[1];
+    if (location.origin !== origin) return previewChoice;
+    return document.cookie.match(/(?:^|;\s*)uxcart_analytics_v1=(yes|no)(?:;|$)/)?.[1];
 }
 
 function pageUrl(location) {
@@ -43,41 +25,46 @@ function pageUrl(location) {
 }
 
 function consentControl(document, choose) {
-    const details = document.createElement('details');
-    details.className = 'ux-statistics';
-    details.innerHTML = '<summary></summary><p></p><button type="button"></button><button type="button"></button>';
-    const [summary, text, yes, no] = details.children;
-    yes.onclick = () => choose('yes');
-    no.onclick = () => choose('no');
-    const style = document.createElement('style');
-    style.textContent = `
-        .ux-statistics {font: 14px/1.45 'Instrument Sans Variable', sans-serif; padding: 14px 0;}
-        .ux-statistics summary {cursor: pointer; font-weight: 600; list-style: none;}
-        .ux-statistics summary::-webkit-details-marker {display: none;}
-        .ux-statistics p {white-space: pre-line; max-width: 76ch; margin: 8px 0;}
-        .ux-statistics button {display:inline-block; font:inherit; border:1px solid currentColor; border-radius:24px;
-            padding:10px 18px; margin-right:12px; background:transparent; color:inherit; cursor:pointer;}
-        .ux-statistics button:hover {background: color-mix(in srgb, currentColor 8%, transparent);}
-    `;
-    document.head.appendChild(style);
-    document.querySelector('footer').after(details);
-    return (language, state, saved) => {
-        const labels = copy[language] || copy.en;
-        details.hidden = state === 'blocked';
-        details.open = !state;
-        summary.textContent = labels.settings + (saved ? ' · ' + labels.saved : '');
-        text.textContent = labels.text;
-        yes.textContent = labels.yes;
-        no.textContent = labels.no;
-        yes.setAttribute('aria-pressed', String(state === 'yes'));
-        no.setAttribute('aria-pressed', String(state === 'no'));
-        if (saved) summary.focus();
+    const footer = document.querySelector('footer');
+    const choice = document.createElement('span');
+    choice.hidden = true;
+    choice.innerHTML = '<button type="button" aria-controls="ux-statistics" aria-expanded="false">Cookies</button>';
+    (footer.querySelector('div') || footer).append(choice);
+    const host = document.createElement('div');
+    host.id = 'ux-statistics';
+    host.hidden = true;
+    document.body.append(host);
+
+    let latest;
+    let render;
+    const moduleUrl = location.origin === origin ? 'https://uxcart.de/consent/banner.js' : '/consent/banner.js';
+    import(moduleUrl).then(module => {
+        render = module.consentControl(host, choice, choose);
+        render(...latest);
+    }).catch(() => {
+        // Keep withdrawal available if the shared module cannot be loaded.
+        const button = choice.querySelector('button');
+        button.removeAttribute('aria-controls');
+        button.removeAttribute('aria-expanded');
+        button.onclick = () => choose('no');
+        render = (language, state) => {
+            choice.hidden = state !== 'yes';
+            button.textContent = language === 'de' ? 'Statistik widerrufen' : 'Withdraw analytics consent';
+        };
+        render(...latest);
+    });
+    return (...args) => {
+        latest = args;
+        render?.(...args);
     };
 }
 
 export function startTracking(browser, control = consentControl) {
     const { document, location } = browser;
-    if (location.origin !== origin || location.pathname === '/') return;
+    const production = location.origin === origin;
+    if (!production && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) return;
+    if (location.pathname === '/') return;
+    let previewChoice;
     let previous;
     let initialized = false;
     let active = false;
@@ -104,6 +91,11 @@ export function startTracking(browser, control = consentControl) {
     }
 
     function choose(value) {
+        if (!production) {
+            previewChoice = value;
+            pageView(notFound, true);
+            return;
+        }
         document.cookie = choice + '=' + value + '; Max-Age=15552000' + cookieOptions;
         if (value === 'no') {
             if (initialized) send('deleteCookies');
@@ -129,14 +121,15 @@ export function startTracking(browser, control = consentControl) {
         const spec = path.startsWith('/ShopwarePluginManualSpecification/');
         active = !isNotFound && (portfolio || spec);
         if (!active) {
+            render?.(document.documentElement.lang.split('-')[0], 'blocked');
             previous = undefined;
             return;
         }
         const language = document.documentElement.lang.split('-')[0];
-        const state = preference(browser);
+        const state = preference(browser, previewChoice);
         render ??= control(document, choose);
         render(language, state, saved);
-        if (state !== 'yes') {
+        if (!production || state !== 'yes') {
             previous = undefined;
             return;
         }
@@ -165,7 +158,9 @@ export function startTracking(browser, control = consentControl) {
         send('trackEvent', 'Portfolio', matomoAction, matomoName);
     }
 
-    document.addEventListener('click', click, true);
-    document.addEventListener('auxclick', click, true);
+    if (production) {
+        document.addEventListener('click', click, true);
+        document.addEventListener('auxclick', click, true);
+    }
     return pageView;
 }

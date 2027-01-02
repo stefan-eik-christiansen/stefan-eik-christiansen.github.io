@@ -27,14 +27,41 @@ function session(url = origin + '/de/', cookie = '') {
     });
     state.commands = (name) => (browser._paq || []).filter((command) => command[0] === name);
     state.click = (type = 'click', button = 0) => {
-        const item = { dataset: { matomoAction: 'Contact', matomoName: 'Email' } };
+        const item = { dataset: { matomoAction: 'Contact', matomoName: 'Appointment' } };
         listeners[type]({ type, button, target: { closest: () => ({ closest: () => item }) } });
     };
     return state;
 }
 
-test('no tracking on local hosts, redirects or 404 pages', () => {
-    assert.equal(session('http://127.0.0.1:4187/de/').visit, undefined);
+test('local choices stay in memory and never initialize Matomo', () => {
+    for (const host of ['localhost', '127.0.0.1', '[::1]']) {
+        const url = 'http://' + host + ':5174/de/';
+        const cookie = 'uxcart_analytics_v1=yes';
+        const s = session(url, cookie);
+        s.visit();
+        assert.equal(s.choice.value, undefined);
+        s.choose('yes');
+        assert.equal(s.choice.value, 'yes');
+        s.document.documentElement.lang = 'en-GB';
+        s.browser.location.href = 'http://' + host + ':5174/en/';
+        s.visit();
+        assert.deepEqual(s.choice, { language: 'en', value: 'yes' });
+        s.choose('no');
+        assert.equal(s.choice.value, 'no');
+        assert.equal(s.document.cookie, cookie);
+        assert.equal(s.browser._paq, undefined);
+        assert.deepEqual(s.scripts, []);
+        const reload = session(url);
+        reload.visit();
+        assert.equal(reload.choice.value, undefined);
+        reload.browser.navigator.globalPrivacyControl = true;
+        reload.visit();
+        assert.equal(reload.choice.value, 'blocked');
+    }
+});
+
+test('no tracking on unrelated hosts, redirects or 404 pages', () => {
+    assert.equal(session('https://example.com/de/').visit, undefined);
     assert.equal(session(origin + '/').visit, undefined);
     const s = session(undefined, 'uxcart_analytics_v1=yes');
     s.browser.location.href = origin + '/de/';
@@ -57,7 +84,7 @@ test('load once after consent, respect decline, withdrawal and renewed permissio
     s.choose('no');
     s.click();
     assert.equal(s.commands('deleteCookies').length, 1);
-    assert.deepEqual(s.commands('trackEvent'), [['trackEvent', 'Portfolio', 'Contact', 'Email']]);
+    assert.deepEqual(s.commands('trackEvent'), [['trackEvent', 'Portfolio', 'Contact', 'Appointment']]);
     s.choose('yes');
     s.click('auxclick', 1);
     assert.equal(s.commands('trackEvent').length, 2);
